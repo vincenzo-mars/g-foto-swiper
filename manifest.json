@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "g-foto-swiper",
+  "version": "0.0.1",
+  "description": "Swipe through Google Photos with keyboard/gesture shortcuts.",
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "g-foto-swiper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://photos.google.com/*"],
+      "js": ["src/content/index.tsx"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["activeTab"]
+}
